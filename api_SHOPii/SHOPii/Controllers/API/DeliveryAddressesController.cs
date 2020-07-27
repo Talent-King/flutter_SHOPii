@@ -88,7 +88,7 @@ namespace SHOPii.Controllers
             _context.DeliveryAddress.Add(deliveryAddress);
             await _context.SaveChangesAsync();
 
-            return CreatedAtAction("GetDeliveryAddress", new { id = deliveryAddress.Id }, deliveryAddress);
+            return Ok(deliveryAddress);
         }
 
         // DELETE: api/DeliveryAddresses/5

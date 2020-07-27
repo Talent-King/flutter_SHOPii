@@ -62,6 +62,31 @@ namespace SHOPii.Controllers
             }
             return NotFound();
         }
+
+
+        public class UpdateDeliveryIdModel
+        {
+           public int deliveryId;
+        }
+        [HttpPut("current/defaultDeliveryId")]
+        public async Task<IActionResult> updateDefaultDeliveryId([FromBody] UpdateDeliveryIdModel deliveryId) //username only
+        {
+
+            var currentAccount = _context.Account.Find(User.Identity.Name);
+
+            if(currentAccount!=null)
+            {
+
+                currentAccount.DefaultDeliveryId = deliveryId.deliveryId;
+                _context.Account.Update(currentAccount);
+                await _context.SaveChangesAsync();
+                currentAccount = await  _context.Account.Include(a => a.DeliveryAddress).Include(a => a.Favorite).ThenInclude(f => f.Product).FirstOrDefaultAsync(a => a.Username.Equals(currentAccount.Username));
+                return Ok(currentAccount);
+            }
+            return NotFound();
+
+          
+        }
         //[AllowAnonymous]
         //public  IActionResult getAllAccount() 
         //{
